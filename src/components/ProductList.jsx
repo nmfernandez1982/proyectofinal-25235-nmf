@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
-import { Row, Col } from 'react-bootstrap';
+import { Row, Col ,Form} from 'react-bootstrap';
 import ProductCard from './ProductCard';
 import { CartContext } from './CartContext';
 
@@ -7,6 +7,7 @@ const ProductList = ({ category = null }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const { agregarAlCarrito } = useContext(CartContext);
+  const [barraDeBusqueda, setBarraDeBusqueda] = useState("");
 
   useEffect(() => {
     let url = 'https://68489b9bec44b9f349416b0e.mockapi.io/api/productos';
@@ -30,14 +31,38 @@ const ProductList = ({ category = null }) => {
     return <div>Loading...</div>;
   }
 
+
+const filteredProducts=products.filter(product=>
+      product.title.toLowerCase().includes(barraDeBusqueda.toLowerCase()) ||
+      product.description.toLowerCase().includes(barraDeBusqueda.toLowerCase())
+);
+
+
+
+
+
+
   return (
+    <>
+    <Form.Control
+      type="text"
+      placeholder="Buscar Poductos"
+      className="mb-4"
+      value={barraDeBusqueda}
+      onChange={(e) =>setBarraDeBusqueda(e.target.value)}
+    >
+
+    </Form.Control>
+  
     <Row>
-      {products.map((product) => (
+
+      {filteredProducts.map((product) => (
         <Col md={4} key={product.id} className="mb-4">
           <ProductCard product={product} agregarAlCarrito={agregarAlCarrito} />
         </Col>
       ))}
     </Row>
+      </>
   );
 };
 
